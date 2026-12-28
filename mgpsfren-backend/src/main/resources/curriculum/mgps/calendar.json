@@ -1,0 +1,308 @@
+{
+  "weeks": [
+    {
+      "weekNo": 1,
+      "month": "April",
+      "phase": "INITIATION",
+      "theme": "Me and My School",
+      "title": "Hello, School!",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 2,
+      "month": "April",
+      "phase": "INITIATION",
+      "theme": "Me and My School",
+      "title": "New Friends",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 3,
+      "month": "April",
+      "phase": "INITIATION",
+      "theme": "Me and My School",
+      "title": "My Senses",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 4,
+      "month": "April",
+      "phase": "INITIATION",
+      "theme": "Me and My School",
+      "title": "My Family",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 5,
+      "month": "May",
+      "phase": "EXPLORATION",
+      "theme": "Summer and Water",
+      "title": "Sun and Shade",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 6,
+      "month": "May",
+      "phase": "EXPLORATION",
+      "theme": "Summer and Water",
+      "title": "Water Play",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 7,
+      "month": "July",
+      "phase": "EXPLORATION",
+      "theme": "Rainy Days",
+      "title": "Clouds and Rain",
+      "gapWeeksBefore": 7
+    },
+    {
+      "weekNo": 8,
+      "month": "July",
+      "phase": "EXPLORATION",
+      "theme": "Rainy Days",
+      "title": "Puddles and Boats",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 9,
+      "month": "July",
+      "phase": "EXPLORATION",
+      "theme": "Rainy Days",
+      "title": "Umbrellas and Raincoats",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 10,
+      "month": "July",
+      "phase": "EXPLORATION",
+      "theme": "Rainy Days",
+      "title": "Frogs and Snails",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 11,
+      "month": "August",
+      "phase": "EXPLORATION",
+      "theme": "Plants and Trees",
+      "title": "Seeds Grow",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 12,
+      "month": "August",
+      "phase": "EXPLORATION",
+      "theme": "Plants and Trees",
+      "title": "Leaves and Flowers",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 13,
+      "month": "August",
+      "phase": "EXPLORATION",
+      "theme": "Plants and Trees",
+      "title": "Fruits We Eat",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 14,
+      "month": "August",
+      "phase": "EXPLORATION",
+      "theme": "Plants and Trees",
+      "title": "Caring for Plants",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 15,
+      "month": "September",
+      "phase": "EXPLORATION",
+      "theme": "Animals Around Us",
+      "title": "Pets at Home",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 16,
+      "month": "September",
+      "phase": "EXPLORATION",
+      "theme": "Animals Around Us",
+      "title": "Farm Animals",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 17,
+      "month": "September",
+      "phase": "EXPLORATION",
+      "theme": "Animals Around Us",
+      "title": "Wild Animals",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 18,
+      "month": "September",
+      "phase": "EXPLORATION",
+      "theme": "Animals Around Us",
+      "title": "Birds and Insects",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 19,
+      "month": "October",
+      "phase": "EXPLORATION",
+      "theme": "Food and Health",
+      "title": "Healthy Plates",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 20,
+      "month": "October",
+      "phase": "EXPLORATION",
+      "theme": "Food and Health",
+      "title": "Clean Hands",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 21,
+      "month": "October",
+      "phase": "EXPLORATION",
+      "theme": "Food and Health",
+      "title": "Sleep and Play",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 22,
+      "month": "November",
+      "phase": "EXPLORATION",
+      "theme": "People Who Help Us",
+      "title": "Doctors and Nurses",
+      "gapWeeksBefore": 2
+    },
+    {
+      "weekNo": 23,
+      "month": "November",
+      "phase": "EXPLORATION",
+      "theme": "People Who Help Us",
+      "title": "Police and Fire Fighters",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 24,
+      "month": "November",
+      "phase": "EXPLORATION",
+      "theme": "People Who Help Us",
+      "title": "Farmers and Cooks",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 25,
+      "month": "November",
+      "phase": "EXPLORATION",
+      "theme": "People Who Help Us",
+      "title": "Our School Helpers",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 26,
+      "month": "December",
+      "phase": "EXPLORATION",
+      "theme": "Winter and Festivals",
+      "title": "Warm Clothes",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 27,
+      "month": "December",
+      "phase": "EXPLORATION",
+      "theme": "Winter and Festivals",
+      "title": "Festival Lights",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 28,
+      "month": "December",
+      "phase": "EXPLORATION",
+      "theme": "Winter and Festivals",
+      "title": "Sharing and Giving",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 29,
+      "month": "January",
+      "phase": "EXPLORATION",
+      "theme": "On the Move",
+      "title": "Road Vehicles",
+      "gapWeeksBefore": 2
+    },
+    {
+      "weekNo": 30,
+      "month": "January",
+      "phase": "EXPLORATION",
+      "theme": "On the Move",
+      "title": "Trains and Planes",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 31,
+      "month": "January",
+      "phase": "EXPLORATION",
+      "theme": "On the Move",
+      "title": "Road Safety",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 32,
+      "month": "February",
+      "phase": "REINFORCEMENT",
+      "theme": "Shapes and Colours Everywhere",
+      "title": "Circles and Squares",
+      "gapWeeksBefore": 1
+    },
+    {
+      "weekNo": 33,
+      "month": "February",
+      "phase": "REINFORCEMENT",
+      "theme": "Shapes and Colours Everywhere",
+      "title": "Colour Mixing",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 34,
+      "month": "February",
+      "phase": "REINFORCEMENT",
+      "theme": "Shapes and Colours Everywhere",
+      "title": "Patterns",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 35,
+      "month": "February",
+      "phase": "REINFORCEMENT",
+      "theme": "Shapes and Colours Everywhere",
+      "title": "Big and Small",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 36,
+      "month": "March",
+      "phase": "REINFORCEMENT",
+      "theme": "Looking Back",
+      "title": "Our Favourite Songs",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 37,
+      "month": "March",
+      "phase": "REINFORCEMENT",
+      "theme": "Looking Back",
+      "title": "Our Best Work",
+      "gapWeeksBefore": 0
+    },
+    {
+      "weekNo": 38,
+      "month": "March",
+      "phase": "EXPLORATION",
+      "theme": "Looking Back",
+      "title": "Ready for the Next Class",
+      "gapWeeksBefore": 0
+    }
+  ]
+}

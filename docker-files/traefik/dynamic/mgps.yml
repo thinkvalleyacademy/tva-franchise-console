@@ -1,0 +1,18 @@
+http:
+  routers:
+    # ---- School management ------------------------------------------------
+    # Set the host to your own domain.
+    mgps-app:
+      rule: "Host(`console.example.org`)"
+      entryPoints: [web]
+      service: mgps-app
+
+  services:
+    mgps-app:
+      loadBalancer:
+        servers:
+          - url: "http://mgps-prod-proxy:80"
+        healthCheck:
+          path: /api/actuator/health
+          interval: 30s
+          timeout: 5s

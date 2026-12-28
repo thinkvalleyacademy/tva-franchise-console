@@ -1,0 +1,331 @@
+{
+  "weekNo": 1,
+  "title": "Hello, School!",
+  "learningOutcome": "Children say their name in a sentence, count to three, hear अ and आ, and take part in group play. This is a sample week: replace it with your own curriculum.",
+  "assessmentChecklist": [
+    "Says 'My name is ___.' (CG-9)",
+    "Counts objects up to three (CG-8)",
+    "Says अ and आ (CG-10)",
+    "Takes turns in a group game (CG-3)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "My Name",
+      "homeConnection": "Say your full name to someone at home.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: my name",
+          "objective": "Say 'My name is ___.' in a full sentence.",
+          "materials": "Name cards",
+          "steps": [
+            "Teacher says her own name in a full sentence.",
+            "Children take turns: 'My name is ___.'",
+            "Clap the syllables of each name."
+          ],
+          "assessment": "Child takes part and say 'My name is ___.' in a full sentence.",
+          "durationMinutes": 30
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive development · CG-8",
+          "topic": "Counting 1 to 3",
+          "objective": "Count objects up to three.",
+          "materials": "Blocks",
+          "steps": [
+            "Count three blocks together.",
+            "Each child picks 1, 2 or 3 blocks when asked."
+          ],
+          "assessment": "Child takes part and count objects up to three.",
+          "durationMinutes": 30
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "अ and आ",
+          "objective": "Hear and say अ and आ.",
+          "materials": "Letter cards",
+          "steps": [
+            "Show अ and say it.",
+            "Children echo the sound.",
+            "Find अ on the wall chart."
+          ],
+          "assessment": "Child takes part and hear and say अ and आ.",
+          "durationMinutes": 30
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art and movement",
+          "learningDomain": "Aesthetic and cultural development · CG-12",
+          "topic": "Name collage",
+          "objective": "Decorate the first letter of one's name.",
+          "materials": "Crayons, paper",
+          "steps": [
+            "Trace the first letter.",
+            "Colour and decorate it."
+          ],
+          "assessment": "Child takes part and decorate the first letter of one's name.",
+          "durationMinutes": 30
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "My Classroom",
+      "homeConnection": "Tell a family member one thing in your classroom.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Things in the room",
+          "objective": "Name five classroom objects.",
+          "materials": "Real objects",
+          "steps": [
+            "Walk around and name objects.",
+            "Play 'I spy' with the objects."
+          ],
+          "assessment": "Child takes part and name five classroom objects.",
+          "durationMinutes": 30
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive development · CG-8",
+          "topic": "More and less",
+          "objective": "Tell which group has more.",
+          "materials": "Two baskets, balls",
+          "steps": [
+            "Fill two baskets unevenly.",
+            "Children say which has more."
+          ],
+          "assessment": "Child takes part and tell which group has more.",
+          "durationMinutes": 30
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Listening game",
+          "objective": "Follow a one-step instruction.",
+          "materials": "None",
+          "steps": [
+            "Teacher gives simple instructions.",
+            "Children act them out."
+          ],
+          "assessment": "Child takes part and follow a one-step instruction.",
+          "durationMinutes": 30
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art and movement",
+          "learningDomain": "Aesthetic and cultural development · CG-12",
+          "topic": "Building corner",
+          "objective": "Build a small tower together.",
+          "materials": "Blocks",
+          "steps": [
+            "Groups build towers.",
+            "Count the blocks used."
+          ],
+          "assessment": "Child takes part and build a small tower together.",
+          "durationMinutes": 30
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "My Friends",
+      "homeConnection": "Draw a friend from class at home.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Greetings",
+          "objective": "Greet a friend politely.",
+          "materials": "Puppets",
+          "steps": [
+            "Puppets greet each other.",
+            "Children greet the friend beside them."
+          ],
+          "assessment": "Child takes part and greet a friend politely.",
+          "durationMinutes": 30
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive development · CG-8",
+          "topic": "Sorting by colour",
+          "objective": "Sort objects into two colours.",
+          "materials": "Red and blue counters",
+          "steps": [
+            "Mix counters on a mat.",
+            "Sort into two trays."
+          ],
+          "assessment": "Child takes part and sort objects into two colours.",
+          "durationMinutes": 30
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Action song",
+          "objective": "Sing a short action song together.",
+          "materials": "Music player",
+          "steps": [
+            "Learn the actions first.",
+            "Sing and move together."
+          ],
+          "assessment": "Child takes part and sing a short action song together.",
+          "durationMinutes": 30
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art and movement",
+          "learningDomain": "Aesthetic and cultural development · CG-12",
+          "topic": "Friendship chain",
+          "objective": "Join paper strips into a chain.",
+          "materials": "Paper strips, glue",
+          "steps": [
+            "Each child adds one strip.",
+            "Hang the chain in class."
+          ],
+          "assessment": "Child takes part and join paper strips into a chain.",
+          "durationMinutes": 30
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "My Bag and Things",
+      "homeConnection": "Pack your own bag tonight with help.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "What is in my bag?",
+          "objective": "Name things in a school bag.",
+          "materials": "A school bag with items",
+          "steps": [
+            "Take items out one by one.",
+            "Children name each item."
+          ],
+          "assessment": "Child takes part and name things in a school bag.",
+          "durationMinutes": 30
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive development · CG-8",
+          "topic": "Big and small",
+          "objective": "Compare two objects by size.",
+          "materials": "Pairs of objects",
+          "steps": [
+            "Show a big and a small ball.",
+            "Children sort pairs by size."
+          ],
+          "assessment": "Child takes part and compare two objects by size.",
+          "durationMinutes": 30
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Story time",
+          "objective": "Listen to a short story and answer one question.",
+          "materials": "Picture book",
+          "steps": [
+            "Read the story with pictures.",
+            "Ask: who was in the story?"
+          ],
+          "assessment": "Child takes part and listen to a short story and answer one question.",
+          "durationMinutes": 30
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art and movement",
+          "learningDomain": "Aesthetic and cultural development · CG-12",
+          "topic": "Free drawing",
+          "objective": "Draw something from school.",
+          "materials": "Crayons, paper",
+          "steps": [
+            "Children draw freely.",
+            "Each shows the drawing to a friend."
+          ],
+          "assessment": "Child takes part and draw something from school.",
+          "durationMinutes": 30
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Show and Tell",
+      "homeConnection": "Share the week's drawings with your family.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show and tell",
+          "objective": "Speak two sentences about an object.",
+          "materials": "Objects from home",
+          "steps": [
+            "Each child shows an object.",
+            "Says what it is and why they like it."
+          ],
+          "assessment": "Child takes part and speak two sentences about an object.",
+          "durationMinutes": 30
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive development · CG-8",
+          "topic": "Counting review",
+          "objective": "Count up to three without help.",
+          "materials": "Counters",
+          "steps": [
+            "Count counters aloud.",
+            "Show fingers for each number."
+          ],
+          "assessment": "Child takes part and count up to three without help.",
+          "durationMinutes": 30
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Rhyme review",
+          "objective": "Recite the week's rhyme.",
+          "materials": "Rhyme chart",
+          "steps": [
+            "Say the rhyme together.",
+            "Volunteers say it alone."
+          ],
+          "assessment": "Child takes part and recite the week's rhyme.",
+          "durationMinutes": 30
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art and movement",
+          "learningDomain": "Aesthetic and cultural development · CG-12",
+          "topic": "Outdoor play",
+          "objective": "Take turns in a group game.",
+          "materials": "Ball",
+          "steps": [
+            "Pass the ball in a circle.",
+            "Say a friend's name when passing."
+          ],
+          "assessment": "Child takes part and take turns in a group game.",
+          "durationMinutes": 30
+        }
+      ]
+    }
+  ]
+}

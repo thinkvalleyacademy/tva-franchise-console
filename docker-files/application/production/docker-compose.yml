@@ -1,0 +1,160 @@
+# School management app (backend + admin frontend + nginx-proxy) for one
+# environment. Served publicly at https://console.example.org via
+# Cloudflare Tunnel -> Traefik -> 127.0.0.1:${PROXY_PORT}.
+#
+# Requires the shared Postgres stack (../../postgres) to be up first.
+name: ${COMPOSE_PROJECT_NAME:-mgps-prod}
+
+services:
+  backend:
+    build:
+      # Repo root. Defaults to the checkout this file lives in, so the stack
+      # can be run in place: docker-files/application/production -> ../../..
+      context: ${CODE_DIR:-../../..}
+      dockerfile: mgpsfren-backend/Dockerfile
+      network: host
+    restart: unless-stopped
+    networks:
+      - app-net
+      - db-net
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
+      SERVER_PORT: 8080
+      SPRING_DATASOURCE_URL: jdbc:postgresql://${DB_HOST:-postgres}:${DB_PORT:-5432}/${DB_NAME:-mgps_master}
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME:-postgres}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      APP_JWT_SECRET_KEY: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      APP_ENCRYPTION_KEY: ${ENCRYPTION_KEY:?Set ENCRYPTION_KEY in .env}
+      # Outgoing email (Brevo SMTP relay). Leave MAIL_HOST empty to keep email off.
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-Think Valley Academy Franchise Console}
+      # AI assistant: the agent service below. Head office still has to turn it on in Settings.
+      AI_AGENT_URL: ${AI_AGENT_URL:-http://agent:8000}
+      APP_PUBLIC_URL: ${APP_PUBLIC_URL:-https://console.example.org}
+      SETUP_TOKEN: ${SETUP_TOKEN:?Set SETUP_TOKEN in .env}
+      APP_CORS_ALLOWED_ORIGINS: ${APP_CORS_ALLOWED_ORIGINS:-https://console.example.org}
+      APP_TENANT_IGNORED_SUBDOMAINS: ${APP_TENANT_IGNORED_SUBDOMAINS:-www,api,mgpsfren,console}
+      JAVA_TOOL_OPTIONS: ${BACKEND_JAVA_OPTS:--Xms256m -Xmx1g -XX:+ExitOnOutOfMemoryError}
+      TZ: ${TZ:-Asia/Kolkata}
+    volumes:
+      - mgps-uploads:/app/uploads
+      # Bind-mounted so logs are readable on the host (tail -f / Filebeat).
+      - ${APP_LOG_DIR:-./logs}/backend:/app/logs
+    # No host port on purpose: only nginx-proxy can reach the backend, so its
+    # rate limits and /api/actuator block can't be bypassed.
+
+  frontend:
+    build:
+      context: ${CODE_DIR:-../../..}
+      dockerfile: mgpsfren-frontend/Dockerfile
+      network: host
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
+    restart: unless-stopped
+    networks:
+      - app-net
+
+  # AI assistant (mgps-agent/agent): Google ADK + Gemini free tier, using the backend's MCP tools
+  # with the asker's own sign-in. Only the backend calls it: no published port, not routed by nginx.
+  agent:
+    build:
+      context: ${CODE_DIR:-../../..}
+      dockerfile: mgps-agent/agent/Dockerfile
+      network: host
+    restart: unless-stopped
+    networks:
+      - app-net
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODELS: ${GEMINI_MODELS:-gemini-3.5-flash-lite,gemini-3.5-flash}
+      MCP_URL: http://backend:8080/api/mcp
+      # Step 4: how-to notes and the curriculum library, embedded into the vector store below.
+      VECTOR_DB_HOST: vector
+      VECTOR_DB_PASSWORD: ${VECTOR_DB_PASSWORD:-}
+      # Step 6: traces to Phoenix (timings, tokens, model and tool names; no message content).
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: ${AI_TRACES_ENDPOINT:-http://phoenix:6006/v1/traces}
+      OTEL_SERVICE_NAME: mgps-agent
+      OTEL_RESOURCE_ATTRIBUTES: openinference.project.name=mgps-agent
+      TRACE_CONTENT: "false"
+      TZ: ${TZ:-Asia/Kolkata}
+    depends_on:
+      - vector
+    mem_limit: 512m
+
+  # pgvector store for the agent's knowledge library. Separate from the school databases on purpose:
+  # it holds only rebuildable, non-personal text (the agent re-embeds it if the volume is lost).
+  vector:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    networks:
+      - app-net
+    environment:
+      POSTGRES_DB: knowledge
+      POSTGRES_USER: agent
+      POSTGRES_PASSWORD: ${VECTOR_DB_PASSWORD:?Set VECTOR_DB_PASSWORD in .env}
+    volumes:
+      - mgps-vector:/var/lib/postgresql/data
+    mem_limit: 256m
+
+  # Arize Phoenix: traces of the AI assistant (step 6). The UI is on the server's localhost only:
+  #   ssh -L 6006:127.0.0.1:6006 deploy@<server>   then open http://localhost:6006
+  phoenix:
+    image: arizephoenix/phoenix:version-23.2.0
+    restart: unless-stopped
+    networks:
+      - app-net
+    ports:
+      - "127.0.0.1:${PHOENIX_PORT:-6006}:6006"
+    environment:
+      PHOENIX_WORKING_DIR: /mnt/data
+      PHOENIX_DEFAULT_RETENTION_POLICY_DAYS: "30"
+      # No login: the UI is published on the server's localhost only and traces carry no message content
+      # (TRACE_CONTENT=false on the agent). Turn auth on (PHOENIX_ENABLE_AUTH, PHOENIX_SECRET) before
+      # exposing it any further or capturing content.
+      PHOENIX_ENABLE_AUTH: "false"
+      # Nothing leaves the server: no usage telemetry, no cost-table downloads.
+      PHOENIX_TELEMETRY_ENABLED: "false"
+      PHOENIX_DISABLE_MODEL_COST_AUTO_UPDATE: "true"
+    volumes:
+      - mgps-phoenix:/mnt/data
+    mem_limit: 768m
+
+  nginx-proxy:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      app-net: {}
+      edge:
+        # Traefik (../../traefik) routes to this alias.
+        aliases:
+          - ${EDGE_ALIAS:-mgps-prod-proxy}
+    ports:
+      # Localhost only (direct checks / fallback): Traefik (same host) is the only intended client.
+      # Docker-published ports bypass ufw, so never bind 0.0.0.0 here.
+      - "${PROXY_BIND:-127.0.0.1}:${PROXY_PORT:-6080}:80"
+    volumes:
+      - ./nginx-proxy.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${APP_LOG_DIR:-./logs}/nginx:/var/log/nginx
+
+networks:
+  app-net:
+    name: ${APP_NETWORK_NAME:-mgps-net-prod}
+  # Shared networks — created by ../../deploy-all.sh (or `docker network create`).
+  edge:
+    name: ${EDGE_NETWORK_NAME:-mgps-edge}
+    external: true
+  db-net:
+    name: ${DB_NETWORK_NAME:-mgps-shared}
+    external: true
+
+volumes:
+  mgps-uploads:
+  mgps-vector:
+  mgps-phoenix:
