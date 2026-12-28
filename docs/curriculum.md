@@ -22,7 +22,7 @@ pick up newly written weeks.
 ## Library content
 
 ```
-mgpsfren-backend/src/main/resources/curriculum/mgps/
+backend/src/main/resources/curriculum/mgps/
   calendar.json                 38 teaching weeks: weekNo, month, phase, theme, title, gapWeeksBefore
   tracks/{TRACK}/week-NN.json   one file per written week per track
 ```

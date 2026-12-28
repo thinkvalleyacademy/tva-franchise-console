@@ -15,16 +15,16 @@ with its own database. Head office sees every branch; branch staff, teachers and
 - **AI assistant (optional):** quick questions in plain language ("Which class had the lowest attendance last
   month?") answered from the school's own data through an MCP server, with names hidden from the model,
   guardrails, usage caps and evals. Outside AI apps (Claude, Gemini CLI) can connect with OAuth 2.1.
-  See [mgps-agent/README.md](mgps-agent/README.md).
+  See [agent/README.md](agent/README.md).
 
 ## Stack
 
 | Folder | What |
 |---|---|
-| `mgpsfren-backend/` | Spring Boot 3.2, Java 21. Master database plus one Flyway-managed PostgreSQL database per branch. JWT sign-in, roles, 2FA. MCP server at `/api/mcp`. |
-| `mgpsfren-frontend/` | The web app: React 18, TypeScript, Vite. |
-| `mgps-agent/` | The AI assistant: Python, FastAPI, Google ADK and Gemini, pgvector for its own documents, Phoenix tracing. |
-| `docker-files/` | Docker Compose stacks and deploy scripts: PostgreSQL, Traefik, the app, demo data, optional monitoring. |
+| `backend/` | Spring Boot 3.2, Java 21. Master database plus one Flyway-managed PostgreSQL database per branch. JWT sign-in, roles, 2FA. MCP server at `/api/mcp`. |
+| `frontend/` | The web app: React 18, TypeScript, Vite. |
+| `agent/` | The AI assistant: Python, FastAPI, Google ADK and Gemini, pgvector for its own documents, Phoenix tracing. |
+| `deploy/` | Docker Compose stacks and deploy scripts: PostgreSQL, Traefik, the app, demo data, optional monitoring. |
 | `docs/` | Architecture, database, API and coding guidelines, curriculum, deployment. |
 
 ## Run it locally
@@ -33,14 +33,14 @@ You need Docker, Java 21, Maven and Node 20.
 
 ```bash
 docker network create mgps-shared
-cd docker-files/postgres && cp .env.example .env    # set POSTGRES_PASSWORD
+cd deploy/postgres && cp .env.example .env    # set POSTGRES_PASSWORD
 docker compose up -d && cd ../..
-cd mgpsfren-backend && mvn spring-boot:run           # http://localhost:8080/api, profile "localhost"
-cd mgpsfren-frontend && npm install && npm run dev   # http://localhost:3000
+cd backend && mvn spring-boot:run           # http://localhost:8080/api, profile "localhost"
+cd frontend && npm install && npm run dev   # http://localhost:3000
 ```
 
 Create the first super admin at `/setup/superadmin` with the setup token from your backend settings.
-Demo data (three sample branches with classes, children, fees and attendance): `docker-files/demo/seed_demo.sh`.
+Demo data (three sample branches with classes, children, fees and attendance): `deploy/demo/seed_demo.sh`.
 
 ## Deploy
 
@@ -54,7 +54,7 @@ CI (`.github/workflows/ci.yml`) runs the backend tests on PostgreSQL and builds 
 
 The repository ships a small **sample** curriculum (a 38-week calendar and one sample week per class) so the
 planner works out of the box. Put your own lesson plans in
-`mgpsfren-backend/src/main/resources/curriculum/mgps/`, in the same format; see [docs/curriculum.md](docs/curriculum.md).
+`backend/src/main/resources/curriculum/mgps/`, in the same format; see [docs/curriculum.md](docs/curriculum.md).
 
 ## License
 

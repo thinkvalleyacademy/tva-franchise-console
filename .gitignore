@@ -100,11 +100,11 @@ site/
 .aider*
 
 # Build outputs (built inside Docker; never commit)
-mgpsfren-frontend/dist/
-mgpsfren-frontend/test-results/
-mgpsfren-frontend/playwright-report/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
 *.tsbuildinfo
 
 # Deployment runtime files
-docker-files/**/logs/
-docker-files/**/.env
+deploy/**/logs/
+deploy/**/.env
